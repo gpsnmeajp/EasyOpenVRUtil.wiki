@@ -213,27 +213,27 @@ public bool GetVelocityBySerialNumber(string serial, out Vector3 velocity, out V
 ```
 
 ### public Transform GetHMDTransform()
-HMDの現在のTransform(姿勢・速度)を返す。
+HMDの現在のTransform(姿勢・速度)を返す。  
 有効な情報が得られなかった場合はnullを返す。
 
 ### public Transform GetLeftControllerTransform()
-左コントローラの現在のTransform(姿勢・速度)を返す。
+左コントローラの現在のTransform(姿勢・速度)を返す。  
 有効な情報が得られなかった場合はnullを返す。
 
 ### public Transform GetRightControllerTransform()
-右コントローラの現在のTransform(姿勢・速度)を返す。
+右コントローラの現在のTransform(姿勢・速度)を返す。  
 有効な情報が得られなかった場合はnullを返す。
 
 ### public Transform GetTransformBySerialNumber(string serial)
-指定したリアル番号のデバイスの現在のTransform(姿勢・速度)を返す。
+指定したリアル番号のデバイスの現在のTransform(姿勢・速度)を返す。  
 有効な情報が得られなかった場合はnullを返す。
 
 ### public Transform GetTransform(uint index)
-指定したデバイスindexの現在のTransform(姿勢・速度)を返す。
+指定したデバイスindexの現在のTransform(姿勢・速度)を返す。  
 有効な情報が得られなかった場合はnullを返す。
 
 ### public bool GetPose(uint index, out Vector3 pos, out Quaternion rot)
-指定したデバイスindexの現在の姿勢(位置、回転)情報を取得する。(互換性のための非推奨関数)  
+指定したデバイスindexの現在の姿勢(位置、回転)情報を取得する。(互換性のための非推奨関数)    
 取得できた場合はtrue、失敗した場合falseを返す。  
 
 ### public bool GetVelocity(uint index, out Vector3 velocity, out Vector3 angularVelocity)
