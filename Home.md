@@ -17,11 +17,11 @@ CC0ですので、商用利用はもちろん、サンプルソースとして�
 https://creativecommons.org/publicdomain/zero/1.0/legalcode.ja
 
 ただし拘束力のないお願いとして以下を記載します。  
-**ソースコードを改変した上で、ソースコードの形態で、EasyOpenVRUtilの名前を用いて再配布する場合、**
+**ソースコードを改変した上で、ソースコードの形態で、EasyOpenVRUtilの名前を用いて再配布する場合、**  
 **利用者が不利益を被らないよう、改変済みであることを明記してください**
 
 # 注意
-※UnityEditorでは、一度でもOpenVRを起動したあとにSteamVRを再起動すると、
+※UnityEditorでは、一度でもOpenVRを起動したあとにSteamVRを再起動すると、  
 　以後UnityEditorを再起動するまでOpenVRに対して操作できなくなります。
 
 # サンプルソース
