@@ -1,5 +1,19 @@
+# バージョン履歴
+### v0.04  
+ GitHubに移行。transformとGameObject系を追加。イベント追加。PoseとVelocityを削除
+### v0.03  
+ (記録なし)
+### v0.02  
+ (記録なし)
+### v0.01  
+公開  
+
+# 注意
+※UnityEditorでは、一度でもOpenVRを起動したあとにSteamVRを再起動すると、
+　以後UnityEditorを再起動するまでOpenVRに対して操作できなくなります。
+
 # サンプルソース
-##VRTracker
+## VRTracker
 シリアル番号からトラッカーを検出して、GameObjectに反映します  
 ![image.png](https://qiita-image-store.s3.amazonaws.com/0/191114/713ddf26-927c-7db5-c69d-99695742abf9.png)
 
@@ -8,6 +22,13 @@
 ![image.png](https://qiita-image-store.s3.amazonaws.com/0/191114/25842079-e67d-22f7-8492-68a05299d091.png)
 
 # 使い方
+v0.04より
+
+```C#
+using EasyLazyLibrary;
+```
+
+が必要です。
 
 ```C#
 var eou = new EasyOpenVRUtil();
@@ -65,11 +86,24 @@ if(eou.StartOpenVR())
 
 
 # 機能
-後日編集します。
 
 ## 定数
 ### const uint InvalidDeviceIndex
 無効なデバイスであることを示すindex
+
+## インナークラス
+デバイスID、位置、速度、回転の情報を持ちます。
+
+```C#
+        public class Transform
+        {
+            public uint deviceid = InvalidDeviceIndex;
+            public Vector3 position = Vector3.zero;
+            public Quaternion rotation = Quaternion.identity;
+            public Vector3 velocity = Vector3.zero;
+            public Vector3 angularVelocity = Vector3.zero;
+        }
+```
 
 ## ライブラリ・OpenVRの初期化
 ### public bool Init()
@@ -166,43 +200,67 @@ RenderModelNameに指定した文字列を含むデバイスindexのリストを
 デバイスリスト取得系メソッドの結果を確認するのに利用できる。  
 
 ## デバイスの姿勢と速度
-※速度情報は、OpenVRの右手系のままです。なおUnityは左手系です。  
-　後々、互換性をもたせたまま修正します。  
-### public bool GetHMDPose(out Vector3 pos, out Quaternion rot)
-HMDの現在の姿勢(位置、回転)情報を取得する。  
-取得できた場合はtrue、失敗した場合falseを返す。  
+※速度情報の座標系は修正されました。  
+また、以下のメソッドは廃止されました。(GetPose、GetVelocityで代用可能です)  
 
-### public bool GetHMDVelocity(out Vector3 velocity, out Vector3 angularVelocity)
-HMDの現在の速度(速度、角速度)情報を取得する。※  
-取得できた場合はtrue、失敗した場合falseを返す。  
+```C#
+public bool GetHMDPose(out Vector3 pos, out Quaternion rot)
+public bool GetHMDVelocity(out Vector3 velocity, out Vector3 angularVelocity)
+public bool GetControllerPose(out Vector3 Lpos, out Quaternion Lrot, out Vector3 Rpos, out Quaternion Rrot)
+public bool GetControllerVelocity(out Vector3 Lvelocity, out Vector3 LangularVelocity, out Vector3 Rvelocity, out Vector3 RangularVelocity)
+public bool GetPoseBySerialNumber(string serial, out Vector3 pos, out Quaternion rot)
+public bool GetVelocityBySerialNumber(string serial, out Vector3 velocity, out Vector3 angularVelocity)
+```
 
-### public bool GetControllerPose(out Vector3 Lpos, out Quaternion Lrot, out Vector3 Rpos, out Quaternion Rrot)
-左右のコントローラの現在の姿勢(位置、回転)情報を取得する。  
-両方取得できた場合はtrue、片方でも失敗した場合falseを返す。  
+### public Transform GetHMDTransform()
+HMDの現在のTransform(姿勢・速度)を返す。
+有効な情報が得られなかった場合はnullを返す。
 
-### public bool GetControllerVelocity(out Vector3 Lvelocity, out Vector3 LangularVelocity, out Vector3 Rvelocity, out Vector3 RangularVelocity)
-コントローラの速度(速度、角速度)情報を取得する。※  
-両方取得できた場合はtrue、片方でも失敗した場合falseを返す。  
+### public Transform GetLeftControllerTransform()
+左コントローラの現在のTransform(姿勢・速度)を返す。
+有効な情報が得られなかった場合はnullを返す。
+
+### public Transform GetRightControllerTransform()
+右コントローラの現在のTransform(姿勢・速度)を返す。
+有効な情報が得られなかった場合はnullを返す。
+
+### public Transform GetTransformBySerialNumber(string serial)
+指定したリアル番号のデバイスの現在のTransform(姿勢・速度)を返す。
+有効な情報が得られなかった場合はnullを返す。
+
+### public Transform GetTransform(uint index)
+指定したデバイスindexの現在のTransform(姿勢・速度)を返す。
+有効な情報が得られなかった場合はnullを返す。
 
 ### public bool GetPose(uint index, out Vector3 pos, out Quaternion rot)
-指定したデバイスindexの現在の姿勢(位置、回転)情報を取得する。  
+指定したデバイスindexの現在の姿勢(位置、回転)情報を取得する。(互換性のための非推奨関数)  
 取得できた場合はtrue、失敗した場合falseを返す。  
 
 ### public bool GetVelocity(uint index, out Vector3 velocity, out Vector3 angularVelocity)
-指定したデバイスindexの速度(速度、角速度)情報を取得する。※  
+指定したデバイスindexの速度(速度、角速度)情報を取得する。(互換性のための非推奨関数)  
 取得できた場合はtrue、失敗した場合falseを返す。  
 
-### public bool GetPoseBySerialNumber(string serial, out Vector3 pos, out Quaternion rot)
-指定したリアル番号のデバイスの現在の姿勢(位置、回転)情報を取得する。  
-取得できた場合はtrue、失敗した場合falseを返す。  
-シリアル番号を毎回検索するため重いので非推奨。(デバッグやプロトタイプ向け)  
-GetDeviceIndexBySerialNumber()でindexを取得後、GetPose()を使用することをおすすめする。  
+## TransformのGameObjectへの適用
+### public void SetGameObjectLocalTransform(ref UnityEngine.GameObject obj, Transform transform)
+指定されたGameObjectのローカル姿勢情報に対して、指定したTransformを適用する。  
+ローカル姿勢情報のため、GameObjectの親からの位置となる。  
+ルームスケールの位置情報が直接反映される。  
+HMDやコントローラーなど。通常はこちらを推奨する。  
 
-### public bool GetVelocityBySerialNumber(string serial, out Vector3 velocity, out Vector3 angularVelocity)
-指定したシリアル番号のデバイスの速度(速度、角速度)情報を取得する。※  
-取得できた場合はtrue、失敗した場合falseを返す。  
-シリアル番号を毎回検索するため重いので非推奨。(デバッグやプロトタイプ向け)  
-GetDeviceIndexBySerialNumber()でindexを取得後、GetVelocity()を使用することをおすすめする。  
+### public void SetGameObjectLocalTransformWithOffset(ref UnityEngine.GameObject obj, Transform transform, Transform transformOffset)
+指定されたGameObjectのローカル姿勢情報に対して、指定したTransformを、オフセットを引いて適用する。  
+ローカル姿勢情報のため、GameObjectの親からの位置となる。  
+オフセットは、例えば一番最初に取得された位置情報などを適用する。  
+トラッカーなど、初期位置からの相対的な位置情報が欲しい場合に使用する。
+
+### public void SetGameObjectTransform(ref UnityEngine.GameObject obj, Transform transform)
+指定されたGameObjectのワールド姿勢情報に対して、指定したTransformを適用する。  
+ワールド姿勢情報のため、原点からの絶対位置・回転となる。  
+
+### public void SetGameObjectTransformWithOffset(ref UnityEngine.GameObject obj, Transform transform, Transform transformOffset)
+指定されたGameObjectのワールド姿勢情報に対して、指定したTransformを、オフセットを引いて適用する。  
+ワールド姿勢情報のため、原点からの絶対位置・回転となる。  
+オフセットは、例えば一番最初に取得された位置情報などを適用する。  
 
 ## 全姿勢情報
 ### public void Update(ETrackingUniverseOrigin origin = ETrackingUniverseOrigin.TrackingUniverseStanding)
@@ -299,6 +357,17 @@ trueで自動更新(既定)、falseで手動更新。
 us=0～3999 (省略した場合は3000)  
 成功すればtrue、デバイスが接続されていなければfalse  
 
+## イベント処理
+### public bool ProcessEventAndCheckQuit()
+OpenVRのイベント情報を処理する。  
+Updateなどで呼び出すことを推奨する。  
+ここではVRシステムの終了処理のみチェックしている。  
+trueなら終了された。falseなら終了されていない。
+
+### public void AutoExitOnQuit()
+OpenVRのイベント情報を処理し、VRシステムが終了された際に自動でアプリケーションを終了する。  
+Updateなどで呼び出すことを推奨する。  
+
 ## スクリーンショット
 ### public bool TakeScreenShot(string path, string pathVR)
 VRコンポジターにスクリーンショットを撮影を指示する。  
@@ -311,3 +380,8 @@ pathは通常写真、pathVRはステレオ写真。それぞれフルpathを指
 ### public void Set90fps()
 Unityを90fpsに設定する。  
 何も考えずにUnityでVRやろうとするとfpsがうなぎのぼりになっている場合があります。  
+
+### public void ApplicationQuit()
+アプリケーションを終了する。
+UnityEditorを使用時は、再生を停止する。
+
