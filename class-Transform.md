@@ -1,5 +1,6 @@
 ## class Transform
 デバイスID、位置、速度、回転の情報を持ちます。
+toStringで内容全部吐き出すようになってます。デバッグの時にどうぞ
 
 ```C#
         public class Transform
