@@ -1,12 +1,7 @@
-# バージョン履歴
-### v0.04  
- GitHubに移行。transformとGameObject系を追加。イベント追加。PoseとVelocityを削除
-### v0.03  
- (記録なし)
-### v0.02  
- (記録なし)
-### v0.01  
-公開  
+[バージョン履歴](https://github.com/gpsnmeajp/EasyOpenVRUtil/wiki/%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3)
+[使い方](https://github.com/gpsnmeajp/EasyOpenVRUtil/wiki/%E4%BD%BF%E3%81%84%E6%96%B9)
+[定数](https://github.com/gpsnmeajp/EasyOpenVRUtil/wiki/%E5%AE%9A%E6%95%B0)
+[class Transform](https://github.com/gpsnmeajp/EasyOpenVRUtil/wiki/class-Transform)
 
 # 注意
 ※UnityEditorでは、一度でもOpenVRを起動したあとにSteamVRを再起動すると、
@@ -15,11 +10,9 @@
 # サンプルソース
 ## VRTracker
 シリアル番号からトラッカーを検出して、GameObjectに反映します  
-![image.png](https://qiita-image-store.s3.amazonaws.com/0/191114/713ddf26-927c-7db5-c69d-99695742abf9.png)
 
-## VRTracker
+## VRController
 コントローラーを検出して、GameObjectに反映します  
-![image.png](https://qiita-image-store.s3.amazonaws.com/0/191114/25842079-e67d-22f7-8492-68a05299d091.png)
 
 # 使い方
 v0.04より
