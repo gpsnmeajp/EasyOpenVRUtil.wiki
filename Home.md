@@ -344,7 +344,7 @@ trueで自動更新(既定)、falseで手動更新。
 デバイスプロパティを取得する(int)  
 取得成功でtrue、失敗でfalse  
 
-##デバイスのボタン
+##  デバイスのボタン
 ### public bool GetControllerButtonPressed(uint index, out ulong ulButtonPressed)
 デバイスのボタン押されている情報を取得する
 
