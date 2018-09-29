@@ -5,6 +5,16 @@
 
 Discord: https://discord.gg/QSrDhE8
 
+# LICENSE
+These codes are licensed under CC0.  
+http://creativecommons.org/publicdomain/zero/1.0/deed.ja
+
+CC0ですので、商用利用はもちろん、サンプルソースとして切って貼って使っていただいて自作のものとして構いません。  
+なるべくわかりやすい構造になるように心がけて作成しています。  
+クレジット表記ももちろん不要です。どのような用途に利用しても構いませんが、無保証であり一切の責任を負うことはありません。
+詳しくは、以下の条文、並びにCOPYING.txtを参照してください  
+https://creativecommons.org/publicdomain/zero/1.0/legalcode.ja
+
 # 注意
 ※UnityEditorでは、一度でもOpenVRを起動したあとにSteamVRを再起動すると、
 　以後UnityEditorを再起動するまでOpenVRに対して操作できなくなります。
